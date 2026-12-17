@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>우리 학교 가이드북 · AI·에듀테크 공교육 도입 및 활용 가이드라인</title>
   <meta name="description" content="서울특별시교육청 AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0 기반 도선고등학교 학생·교사·학부모 관문형 학습·실천 웹앱" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="styles.css" />
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">본문으로 바로 이동</a>
 
@@ -31,22 +34,25 @@
 
       <nav class="header-nav" aria-label="주요 화면 및 도구">
         <div class="page-switch" role="tablist" aria-label="화면 전환">
-          <button type="button" role="tab" id="nav-gate-btn" class="page-tab is-active" aria-selected="true" data-page="gate">
-            <span class="tab-badge">01</span> 공통 관문
+          <button type="button" role="tab" id="nav-gate-btn" class="page-tab is-active" aria-selected="true"
+            data-page="gate">
+            <span class="tab-badge">01</span> 메인화면
           </button>
           <button type="button" role="tab" id="nav-guide-btn" class="page-tab" aria-selected="false" data-page="guide">
-            <span class="tab-badge">02</span> 통합 가이드
+            <span class="tab-badge">02</span> 가이드
           </button>
         </div>
 
         <div class="header-actions">
-          <button type="button" id="udl-toggle-btn" class="icon-pill-btn" aria-expanded="false" aria-controls="udl-panel" title="UDL 읽기 및 접근성 설정">
+          <button type="button" id="udl-toggle-btn" class="icon-pill-btn" aria-expanded="false"
+            aria-controls="udl-panel" title="UDL 읽기 및 접근성 설정">
             <span aria-hidden="true">⚙️</span>
             <span class="btn-label">읽기 설정</span>
           </button>
-          <button type="button" id="deep-search-open-btn" class="search-trigger-btn" aria-haspopup="dialog" aria-controls="deep-search-modal">
+          <button type="button" id="deep-search-open-btn" class="search-trigger-btn" aria-haspopup="dialog"
+            aria-controls="deep-search-modal">
             <span aria-hidden="true">🔍</span>
-            <span>심화 탐색 · 원문</span>
+            <span>원문</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
         </div>
@@ -69,7 +75,8 @@
           <label for="brightness-slider" class="udl-label">
             악기·배경 밝기 <strong id="brightness-readout" class="udl-readout">100%</strong>
           </label>
-          <input id="brightness-slider" class="udl-slider" type="range" min="55" max="135" step="5" value="100" aria-describedby="brightness-help" />
+          <input id="brightness-slider" class="udl-slider" type="range" min="55" max="135" step="5" value="100"
+            aria-describedby="brightness-help" />
           <span id="brightness-help" class="sr-only">슬라이더를 움직이면 학교 사진 밝기와 보정 수치가 동시에 바뀝니다.</span>
         </div>
 
@@ -101,46 +108,34 @@
         <div class="container">
           <div class="ensemble-stage" id="ensemble-stage">
             <!-- 1. 피아노 (교사) -->
-            <button
-              type="button"
-              class="instrument-actor instrument-piano"
-              data-enter-role="teacher"
-              aria-label="피아노 · 교사 가이드로 들어가기"
-            >
-              <img src="piano-teacher.png" alt="그랜드 피아노 (교사)" class="instrument-img" />
+            <button type="button" class="instrument-actor instrument-piano" data-enter-role="teacher"
+              aria-label="교사 가이드로 들어가기">
+              <img src="piano-teacher.png" alt="교사" class="instrument-img" />
               <span class="instrument-tag tag-piano">
                 <span class="inst-dot" aria-hidden="true"></span>
-                <strong>피아노 · 교사</strong>
+                <strong>교사</strong>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </span>
             </button>
 
             <!-- 2. 첼로 (학부모) -->
-            <button
-              type="button"
-              class="instrument-actor instrument-cello"
-              data-enter-role="parent"
-              aria-label="첼로 · 학부모 가이드로 들어가기"
-            >
-              <img src="cello-parent.png" alt="첼로 (학부모)" class="instrument-img" />
+            <button type="button" class="instrument-actor instrument-cello" data-enter-role="parent"
+              aria-label="학부모 가이드로 들어가기">
+              <img src="cello-parent.png" alt="학부모" class="instrument-img" />
               <span class="instrument-tag tag-cello">
                 <span class="inst-dot" aria-hidden="true"></span>
-                <strong>첼로 · 학부모</strong>
+                <strong>학부모</strong>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </span>
             </button>
 
             <!-- 3. 클라리넷 (학생) -->
-            <button
-              type="button"
-              class="instrument-actor instrument-clarinet"
-              data-enter-role="student"
-              aria-label="클라리넷 · 학생 가이드로 들어가기"
-            >
-              <img src="clarinet-student.png" alt="클라리넷 (학생)" class="instrument-img" />
+            <button type="button" class="instrument-actor instrument-clarinet" data-enter-role="student"
+              aria-label="학생 가이드로 들어가기">
+              <img src="clarinet-student.png" alt="학생" class="instrument-img" />
               <span class="instrument-tag tag-clarinet">
                 <span class="inst-dot" aria-hidden="true"></span>
-                <strong>클라리넷 · 학생</strong>
+                <strong>학생</strong>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </span>
             </button>
@@ -197,27 +192,6 @@
             <div id="macro-values-grid" class="macro-grid"></div>
           </section>
 
-          <!-- 관문 하단 진입 영역 -->
-          <div class="gate-footer-cta gate-footer-dark">
-            <div class="gate-footer-copy">
-              <strong>다섯 가지 약속을 기억하며 시작해요</strong>
-              <p class="source-caption source-caption-light">
-                출처: 서울특별시교육청 『AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0』, pp.12–15.
-                (UDL 원칙에 따라 별도 통과 조건 없이 누구나 바로 시작할 수 있습니다.)
-              </p>
-            </div>
-            <div class="gate-role-quick" aria-label="역할 바로 선택해서 시작하기">
-              <button type="button" class="role-quick-btn role-quick-dark" data-enter-role="student">
-                <span>🎶 학생 (클라리넷)</span><span class="btn-arrow" aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="role-quick-btn role-quick-dark" data-enter-role="teacher">
-                <span>🎹 교사 (피아노)</span><span class="btn-arrow" aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="role-quick-btn role-quick-dark" data-enter-role="parent">
-                <span>🎻 학부모 (첼로)</span><span class="btn-arrow" aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -239,9 +213,12 @@
                 <span aria-hidden="true">←</span>
               </button>
               <div class="role-tabs" role="tablist" aria-label="역할 선택 탭">
-                <button type="button" role="tab" class="role-tab is-active" aria-selected="true" data-role="student">🎶 학생 · 클라리넷</button>
-                <button type="button" role="tab" class="role-tab" aria-selected="false" data-role="teacher">🎹 교사 · 피아노</button>
-                <button type="button" role="tab" class="role-tab" aria-selected="false" data-role="parent">🎻 학부모 · 첼로</button>
+                <button type="button" role="tab" class="role-tab is-active" aria-selected="true" data-role="student">🎶
+                  학생 · 클라리넷</button>
+                <button type="button" role="tab" class="role-tab" aria-selected="false" data-role="teacher">🎹 교사 ·
+                  피아노</button>
+                <button type="button" role="tab" class="role-tab" aria-selected="false" data-role="parent">🎻 학부모 ·
+                  첼로</button>
               </div>
               <button type="button" id="role-next-btn" class="circle-nav-btn" aria-label="다음 역할로 이동">
                 <span aria-hidden="true">→</span>
@@ -311,7 +288,8 @@
               <p id="faq-subtitle" class="hint-text"></p>
             </div>
             <div class="faq-view-controls">
-              <button type="button" id="faq-mode-wheel-btn" class="mode-pill is-active" aria-pressed="true">🎡 질문 휠 보기</button>
+              <button type="button" id="faq-mode-wheel-btn" class="mode-pill is-active" aria-pressed="true">🎡 질문 휠
+                보기</button>
               <button type="button" id="faq-mode-list-btn" class="mode-pill" aria-pressed="false">📋 전체 목록 보기</button>
             </div>
           </div>
@@ -360,23 +338,20 @@
                 </div>
 
                 <div class="wheel-viewport-wrap">
-                  <button type="button" id="wheel-up-btn" class="wheel-step-btn wheel-step-up" aria-label="이전 질문으로 돌리기">▲</button>
+                  <button type="button" id="wheel-up-btn" class="wheel-step-btn wheel-step-up"
+                    aria-label="이전 질문으로 돌리기">▲</button>
 
                   <!-- 3D 드럼 휠 뷰포트 -->
-                  <div
-                    id="faq-wheel-viewport"
-                    class="faq-wheel-viewport"
-                    tabindex="0"
-                    role="listbox"
-                    aria-label="질문 회전 휠. 위아래 방향키 또는 마우스 휠·드래그로 질문을 가운데로 맞춘 뒤 클릭하거나 Enter를 누르세요."
-                  >
+                  <div id="faq-wheel-viewport" class="faq-wheel-viewport" tabindex="0" role="listbox"
+                    aria-label="질문 회전 휠. 위아래 방향키 또는 마우스 휠·드래그로 질문을 가운데로 맞춘 뒤 클릭하거나 Enter를 누르세요.">
                     <div class="wheel-center-lens" aria-hidden="true">
                       <span class="lens-badge">중앙 선택 · 클릭해서 답변 보기</span>
                     </div>
                     <div id="faq-wheel-track" class="faq-wheel-track"></div>
                   </div>
 
-                  <button type="button" id="wheel-down-btn" class="wheel-step-btn wheel-step-down" aria-label="다음 질문으로 돌리기">▼</button>
+                  <button type="button" id="wheel-down-btn" class="wheel-step-btn wheel-step-down"
+                    aria-label="다음 질문으로 돌리기">▼</button>
                 </div>
               </div>
 
@@ -399,7 +374,8 @@
                       <span id="ans-tag-badge" class="common-badge">평가와 과제</span>
                     </div>
                     <div class="answer-tools">
-                      <button type="button" id="ans-tts-btn" class="mini-tts-btn" aria-label="질문과 답변 음성으로 듣기">🔊 듣기</button>
+                      <button type="button" id="ans-tts-btn" class="mini-tts-btn" aria-label="질문과 답변 음성으로 듣기">🔊
+                        듣기</button>
                       <button type="button" id="ans-close-btn" class="mini-close-btn" aria-label="답변 패널 닫기">✕</button>
                     </div>
                   </div>
@@ -501,8 +477,10 @@
               <p class="hint-text">다섯 가지 핵심 가치를 실제 상황 문제로 하나씩 해결해 보세요.</p>
             </div>
             <div class="quiz-mode-switch" role="group" aria-label="퀴즈 진행 모드 선택">
-              <button type="button" class="mode-pill is-active" data-quiz-mode="learn" aria-pressed="true">💡 학습 모드 (힌트·즉시 해설)</button>
-              <button type="button" class="mode-pill" data-quiz-mode="exam" aria-pressed="false">📝 평가 모드 (완료 후 결과)</button>
+              <button type="button" class="mode-pill is-active" data-quiz-mode="learn" aria-pressed="true">💡 학습 모드
+                (힌트·즉시 해설)</button>
+              <button type="button" class="mode-pill" data-quiz-mode="exam" aria-pressed="false">📝 평가 모드 (완료 후
+                결과)</button>
             </div>
           </div>
 
@@ -521,7 +499,8 @@
   <!-- =========================================================
        보조 기능: 심화 탐색 · 자료실 · 원문 모달
        ========================================================= -->
-  <div id="deep-search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deep-search-title" hidden>
+  <div id="deep-search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deep-search-title"
+    hidden>
     <div class="modal-panel floating-panel">
       <div class="modal-header">
         <div>
@@ -577,7 +556,8 @@
           <h2 id="pdf-modal-title" class="modal-title">가이드라인 원문 보기</h2>
         </div>
         <div class="pdf-header-actions">
-          <a id="pdf-external-link" href="guide-main.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-outline">
+          <a id="pdf-external-link" href="guide-main.pdf" target="_blank" rel="noopener noreferrer"
+            class="btn-secondary-outline">
             <span>새 탭에서 열기</span><span class="btn-arrow" aria-hidden="true">↗</span>
           </a>
           <button type="button" id="pdf-close-btn" class="modal-close-btn" aria-label="PDF 원문 창 닫기">✕</button>
@@ -614,4 +594,5 @@
     </div>
   </footer>
 </body>
+
 </html>

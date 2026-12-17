@@ -142,13 +142,6 @@
                 <p class="promise-back-short">${escapeHTML(v.short)}</p>
                 <p class="promise-back-original">${escapeHTML(v.original)}</p>
               </div>
-              <div class="promise-back-footer">
-                <span class="source-caption" style="color:#94a3b8;">서울특별시교육청 v1.0</span>
-                <button type="button" class="source-pill source-pill-dark" data-open-pdf="${v.page}">
-                  <span>원문 p.${v.page}</span>
-                  <span class="btn-arrow" aria-hidden="true">→</span>
-                </button>
-              </div>
             </div>
           </div>
         </div>

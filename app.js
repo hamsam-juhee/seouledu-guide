@@ -130,18 +130,7 @@
         >
           <div class="promise-flip-inner">
             <div class="promise-face promise-face-front">
-              <div class="promise-front-top">
-                <span class="promise-num-badge">${escapeHTML(v.num)}</span>
-                <span class="source-caption" style="color:#fde68a;">p.${v.page}</span>
-              </div>
-              <div class="promise-front-center">
-                <h3 class="promise-front-title">${escapeHTML(v.name)}</h3>
-                <p class="promise-front-sub">${escapeHTML(v.short)}</p>
-              </div>
-              <div class="promise-flip-cue">
-                <span>악보 뒤집어 보기</span>
-                <span class="btn-arrow" aria-hidden="true">↻</span>
-              </div>
+              <h3 class="promise-front-title">${escapeHTML(v.name)}</h3>
             </div>
 
             <div class="promise-face promise-face-back">

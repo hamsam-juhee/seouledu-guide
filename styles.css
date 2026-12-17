@@ -600,13 +600,13 @@ a:focus-visible .btn-arrow {
 .ensemble-center-overlay::before {
   content: "";
   position: absolute;
-  inset: 18% 20%;
-  border-radius: 50%;
+  inset: 0;
   background: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0.84) 0%,
-    rgba(0, 0, 0, 0.58) 54%,
-    rgba(0, 0, 0, 0) 100%
+    ellipse 58% 48% at 50% 50%,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.44) 36%,
+    rgba(0, 0, 0, 0.14) 64%,
+    rgba(0, 0, 0, 0) 92%
   );
   z-index: -1;
   pointer-events: none;
@@ -731,13 +731,15 @@ a:focus-visible .btn-arrow {
   padding: 20px;
 }
 
-/* 앞면: 첨부한 악보 배경 + 주도성 등 약속 타이틀 */
+/* 앞면: 첨부한 악보 배경 위에 핵심 글자만 깔끔하게 배치 */
 .promise-face-front {
   background-image:
-    linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.62) 52%, rgba(10, 10, 14, 0.88) 100%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.26) 0%, rgba(10, 12, 18, 0.42) 100%),
     url("score-bg.jpg");
   background-size: cover;
   background-position: center;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
 }
 
@@ -746,56 +748,14 @@ a:focus-visible .btn-arrow {
   box-shadow: 0 14px 32px rgba(245, 158, 11, 0.25);
 }
 
-.promise-front-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.promise-num-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(15, 23, 42, 0.82);
-  border: 1px solid rgba(251, 191, 36, 0.65);
-  color: #fde68a;
-  font-size: 0.82rem;
-  font-weight: 900;
-}
-
-.promise-front-center {
-  text-align: center;
-  background: rgba(10, 12, 18, 0.72);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-md);
-  padding: 16px 12px;
-}
-
 .promise-front-title {
   margin: 0;
-  font-size: 1.7rem;
+  text-align: center;
+  font-size: 2rem;
   font-weight: 900;
   color: #ffffff;
   letter-spacing: -0.02em;
-}
-
-.promise-front-sub {
-  margin: 6px 0 0;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #fde68a;
-}
-
-.promise-flip-cue {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #e2e8f0;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
 /* 뒷면: 뒤집혔을 때 원문 약속 내용 표시 */

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 학교 가이드북 · AI·에듀테크 공교육 도입 및 활용 가이드라인</title>
+  <meta name="description" content="서울특별시교육청 AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0 기반 도선고등학교 학생·교사·학부모 관문형 학습·실천 웹앱" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로 이동</a>
+
+  <!-- 상단 네비게이션 -->
+  <header class="site-header" role="banner">
+    <div class="header-inner container">
+      <div class="brand-group">
+        <button type="button" class="brand-home-btn" id="brand-home-btn" aria-label="공통 관문 첫 화면으로 이동">
+          <img src="dosun%20logo.webp" alt="도선고등학교 로고" class="brand-logo-school" width="38" height="38" />
+          <div class="brand-titles">
+            <span class="brand-eyebrow">우리 학교 가이드북 · v1.0</span>
+            <strong class="brand-name">도선고 AI·에듀테크 안내서</strong>
+          </div>
+        </button>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <img src="logo-smoe.png" alt="서울특별시교육청 로고" class="brand-logo-smoe" height="28" />
+      </div>
+
+      <nav class="header-nav" aria-label="주요 화면 및 도구">
+        <div class="page-switch" role="tablist" aria-label="화면 전환">
+          <button type="button" role="tab" id="nav-gate-btn" class="page-tab is-active" aria-selected="true" data-page="gate">
+            <span class="tab-badge">01</span> 공통 관문
+          </button>
+          <button type="button" role="tab" id="nav-guide-btn" class="page-tab" aria-selected="false" data-page="guide">
+            <span class="tab-badge">02</span> 통합 가이드
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="udl-toggle-btn" class="icon-pill-btn" aria-expanded="false" aria-controls="udl-panel" title="UDL 읽기 및 접근성 설정">
+            <span aria-hidden="true">⚙️</span>
+            <span class="btn-label">읽기 설정</span>
+          </button>
+          <button type="button" id="deep-search-open-btn" class="search-trigger-btn" aria-haspopup="dialog" aria-controls="deep-search-modal">
+            <span aria-hidden="true">🔍</span>
+            <span>심화 탐색 · 원문</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- UDL 읽기·접근성 지원 패널 (슬라이더 + 음성 읽기 + 동작 줄이기) -->
+    <div id="udl-panel" class="udl-panel container" hidden>
+      <div class="udl-panel-inner">
+        <div class="udl-control-group">
+          <span class="udl-label">글자 크기</span>
+          <div class="udl-btn-row" role="group" aria-label="글자 크기 조절">
+            <button type="button" class="udl-chip is-active" data-font-scale="1">보통</button>
+            <button type="button" class="udl-chip" data-font-scale="1.12">크게</button>
+            <button type="button" class="udl-chip" data-font-scale="1.25">아주 크게</button>
+          </div>
+        </div>
+
+        <div class="udl-control-group">
+          <label for="brightness-slider" class="udl-label">
+            악기·배경 밝기 <strong id="brightness-readout" class="udl-readout">100%</strong>
+          </label>
+          <input id="brightness-slider" class="udl-slider" type="range" min="55" max="135" step="5" value="100" aria-describedby="brightness-help" />
+          <span id="brightness-help" class="sr-only">슬라이더를 움직이면 학교 사진 밝기와 보정 수치가 동시에 바뀝니다.</span>
+        </div>
+
+        <div class="udl-control-group">
+          <span class="udl-label">음성 읽기 (TTS)</span>
+          <div class="udl-btn-row">
+            <button type="button" id="tts-read-page-btn" class="udl-chip">🔊 현재 화면 읽기</button>
+            <button type="button" id="tts-stop-btn" class="udl-chip" disabled>⏹ 정지</button>
+          </div>
+        </div>
+
+        <div class="udl-control-group">
+          <span class="udl-label">동작 설정</span>
+          <button type="button" id="reduce-motion-btn" class="udl-chip" aria-pressed="false">
+            동작 줄이기: 꺼짐
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         PAGE 01 · 공통 관문 (악기 앙상블 시작 + 검정 배경 악보 플립 5대 약속)
+         ========================================================= -->
+    <section id="page-gate" class="page-section page-gate-concert is-active" aria-labelledby="gate-headline">
+      <!-- 악기 앙상블 스테이지 (피아노=교사, 첼로=학부모, 클라리넷=학생) -->
+      <div class="ensemble-stage-wrap">
+        <div class="container">
+          <div class="ensemble-stage" id="ensemble-stage">
+            <!-- 1. 피아노 (교사) -->
+            <button
+              type="button"
+              class="instrument-actor instrument-piano"
+              data-enter-role="teacher"
+              aria-label="피아노 · 교사 가이드로 들어가기"
+            >
+              <img src="piano-teacher.png" alt="그랜드 피아노 (교사)" class="instrument-img" />
+              <span class="instrument-tag tag-piano">
+                <span class="inst-dot" aria-hidden="true"></span>
+                <strong>피아노 · 교사</strong>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+
+            <!-- 2. 첼로 (학부모) -->
+            <button
+              type="button"
+              class="instrument-actor instrument-cello"
+              data-enter-role="parent"
+              aria-label="첼로 · 학부모 가이드로 들어가기"
+            >
+              <img src="cello-parent.png" alt="첼로 (학부모)" class="instrument-img" />
+              <span class="instrument-tag tag-cello">
+                <span class="inst-dot" aria-hidden="true"></span>
+                <strong>첼로 · 학부모</strong>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+
+            <!-- 3. 클라리넷 (학생) -->
+            <button
+              type="button"
+              class="instrument-actor instrument-clarinet"
+              data-enter-role="student"
+              aria-label="클라리넷 · 학생 가이드로 들어가기"
+            >
+              <img src="clarinet-student.png" alt="클라리넷 (학생)" class="instrument-img" />
+              <span class="instrument-tag tag-clarinet">
+                <span class="inst-dot" aria-hidden="true"></span>
+                <strong>클라리넷 · 학생</strong>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+
+            <!-- 중앙 모임 메시지 오버레이 -->
+            <div class="ensemble-center-overlay">
+              <h1 id="gate-headline" class="ensemble-title stagger-item" style="--stagger-delay: 280ms;">
+                함께 배워서,<br />바로 써요.
+              </h1>
+              <p class="ensemble-sub-muted stagger-item" style="--stagger-delay: 420ms;">
+                기술보다 사람! AI보다 우리의 성장을 연주합니다.
+              </p>
+            </div>
+
+            <!-- 마우스를 따라다니는 악기 클릭 안내 툴팁 -->
+            <div id="mouse-follow-tip" class="mouse-follow-tip" aria-hidden="true" hidden>
+              각 악기를 클릭하면 해당 가이드로 이동합니다
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 악기 아래 검정색 배경: 악보 위 5대 핵심 약속 (클릭 시 뒤집힘) + 3대 총괄 가치 -->
+      <div class="black-concert-section">
+        <div class="container">
+          <!-- 5대 핵심 가치 (악보 배경 플립 카드) -->
+          <section class="gate-block gate-block-promises" aria-labelledby="core-title">
+            <div class="section-head section-head-dark">
+              <div>
+                <span class="section-kicker section-kicker-gold">5대 핵심 가치 · 악보 카드</span>
+                <h2 id="core-title" class="section-title section-title-light">우리가 지켜야 할 다섯 가지 약속</h2>
+                <p class="hint-text hint-text-light">악보 카드를 클릭하면 뒤집혀서 약속의 원문 내용이 나타납니다.</p>
+              </div>
+              <button type="button" class="source-pill source-pill-dark" data-open-pdf="15">
+                <span>원문 p.15</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div id="core-values-grid" class="flip-promises-grid"></div>
+          </section>
+
+          <!-- 3대 총괄 가치 -->
+          <section class="gate-block" aria-labelledby="macro-title">
+            <div class="section-head section-head-dark">
+              <div>
+                <span class="section-kicker section-kicker-gold">3대 총괄 가치 · 인간 중심</span>
+                <h2 id="macro-title" class="section-title section-title-light">AI 시대에도 변하지 않는 교육의 본질</h2>
+              </div>
+              <button type="button" class="source-pill source-pill-dark" data-open-pdf="14">
+                <span>원문 p.14</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div id="macro-values-grid" class="macro-grid"></div>
+          </section>
+
+          <!-- 관문 하단 진입 영역 -->
+          <div class="gate-footer-cta gate-footer-dark">
+            <div class="gate-footer-copy">
+              <strong>다섯 가지 약속을 기억하며 시작해요</strong>
+              <p class="source-caption source-caption-light">
+                출처: 서울특별시교육청 『AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0』, pp.12–15.
+                (UDL 원칙에 따라 별도 통과 조건 없이 누구나 바로 시작할 수 있습니다.)
+              </p>
+            </div>
+            <div class="gate-role-quick" aria-label="역할 바로 선택해서 시작하기">
+              <button type="button" class="role-quick-btn role-quick-dark" data-enter-role="student">
+                <span>🎶 학생 (클라리넷)</span><span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="role-quick-btn role-quick-dark" data-enter-role="teacher">
+                <span>🎹 교사 (피아노)</span><span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="role-quick-btn role-quick-dark" data-enter-role="parent">
+                <span>🎻 학부모 (첼로)</span><span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 02 · 대상별 통합 가이드
+         ========================================================= -->
+    <section id="page-guide" class="page-section" aria-labelledby="role-title" hidden>
+      <div class="container">
+        <!-- 역할 선택 슬라이더 (자동 넘김 없음, 버튼+키보드 지원) -->
+        <div class="role-switcher-card" aria-label="대상 역할 선택">
+          <div class="role-switcher-top">
+            <div class="role-switcher-head">
+              <span class="section-kicker">PAGE 02 · 통합 가이드</span>
+              <h2 class="role-question">나는 어떤 역할인가요?</h2>
+            </div>
+            <div class="role-slide-controls">
+              <button type="button" id="role-prev-btn" class="circle-nav-btn" aria-label="이전 역할로 이동">
+                <span aria-hidden="true">←</span>
+              </button>
+              <div class="role-tabs" role="tablist" aria-label="역할 선택 탭">
+                <button type="button" role="tab" class="role-tab is-active" aria-selected="true" data-role="student">🎶 학생 · 클라리넷</button>
+                <button type="button" role="tab" class="role-tab" aria-selected="false" data-role="teacher">🎹 교사 · 피아노</button>
+                <button type="button" role="tab" class="role-tab" aria-selected="false" data-role="parent">🎻 학부모 · 첼로</button>
+              </div>
+              <button type="button" id="role-next-btn" class="circle-nav-btn" aria-label="다음 역할로 이동">
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="role-banner" id="role-banner">
+            <div class="role-banner-copy">
+              <span class="role-badge" id="role-badge">학생</span>
+              <h3 id="role-title" class="role-headline">스스로 생각하고 안전하게 배워요</h3>
+              <p id="role-motto" class="role-motto">나는 배움의 주인입니다.</p>
+              <p id="role-desc" class="role-desc"></p>
+            </div>
+            <div class="role-banner-meta">
+              <span class="source-caption" id="role-source-text"></span>
+              <button type="button" class="source-pill" id="role-source-btn">
+                <span>원문 확인</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 모듈 이동 바 -->
+          <div class="module-nav" role="tablist" aria-label="학습 기능 선택">
+            <button type="button" role="tab" class="module-tab is-active" aria-selected="true" data-module="guides">
+              <span class="m-icon" aria-hidden="true">📘</span>
+              <span>핵심 가이드</span>
+              <small>7 키워드</small>
+            </button>
+            <button type="button" role="tab" class="module-tab" aria-selected="false" data-module="faq">
+              <span class="m-icon" aria-hidden="true">🎡</span>
+              <span>이럴 땐 어떻게?</span>
+              <small id="faq-tab-count">FAQ</small>
+            </button>
+            <button type="button" role="tab" class="module-tab" aria-selected="false" data-module="selfcheck">
+              <span class="m-icon" aria-hidden="true">✅</span>
+              <span>자기점검</span>
+              <small>6 문항</small>
+            </button>
+            <button type="button" role="tab" class="module-tab" aria-selected="false" data-module="quiz">
+              <span class="m-icon" aria-hidden="true">🎯</span>
+              <span>미션 챌린지</span>
+              <small>15 미션</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- MODULE A: 키워드 중심 핵심 가이드 (7개 아코디언) -->
+        <section id="module-guides" class="module-panel is-active" aria-labelledby="guides-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">핵심 문장 → 상세 정보 → 실천 사례</span>
+              <h3 id="guides-heading" class="section-title">핵심 가이드 7가지</h3>
+            </div>
+            <p class="hint-text">카드를 클릭하면 상세 원문과 학교급별 실천 사례가 펼쳐집니다.</p>
+          </div>
+          <div id="guides-grid" class="guides-grid"></div>
+        </section>
+
+        <!-- MODULE B: 이럴 땐 어떻게? (떠다니는 질문 키워드 + 잡아서 도르륵 돌리는 중앙 클릭 휠 FAQ) -->
+        <section id="module-faq" class="module-panel" aria-labelledby="faq-heading" hidden>
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">FAQ · 판단하기</span>
+              <h3 id="faq-heading" class="section-title">이럴 땐 어떻게?</h3>
+              <p id="faq-subtitle" class="hint-text"></p>
+            </div>
+            <div class="faq-view-controls">
+              <button type="button" id="faq-mode-wheel-btn" class="mode-pill is-active" aria-pressed="true">🎡 질문 휠 보기</button>
+              <button type="button" id="faq-mode-list-btn" class="mode-pill" aria-pressed="false">📋 전체 목록 보기</button>
+            </div>
+          </div>
+
+          <!-- 검색 및 공통 분류 태그 필터 -->
+          <div class="faq-filter-bar">
+            <div class="faq-search-box">
+              <label for="faq-search-input" class="sr-only">FAQ 질문 검색</label>
+              <input type="search" id="faq-search-input" placeholder="궁금한 단어를 입력해 보세요 (예: 수행평가, 사진, 심의, 생기부)" />
+              <button type="button" id="faq-search-clear" class="text-clear-btn" hidden>지우기</button>
+            </div>
+            <div id="faq-tag-chips" class="tag-chips" role="group" aria-label="FAQ 공통 분류 필터"></div>
+          </div>
+
+          <!-- 빈 검색 결과 안내 (DESIGN.md 다음 행동) -->
+          <div id="faq-empty-state" class="empty-state-box" hidden>
+            <p class="empty-title">찾으시는 조건에 맞는 질문이 없습니다.</p>
+            <p class="empty-desc">필터나 검색어를 초기화하면 전체 질문을 다시 휠로 돌려볼 수 있습니다.</p>
+            <button type="button" id="faq-reset-filter-btn" class="btn-primary-cta">
+              <span>전체 질문 다시 보기</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- 떠다니는 키워드 + 휠 + 중앙 질문/답변 영역 -->
+          <div id="faq-wheel-layout" class="faq-wheel-layout">
+            <!-- 왼쪽/상단: 떠다니는 질문 키워드 공간 -->
+            <div class="floating-keywords-stage" aria-label="떠다니는 질문 키워드">
+              <div class="stage-label-row">
+                <span class="stage-badge">✨ 떠다니는 질문 키워드</span>
+                <span class="stage-help">키워드를 클릭하거나 드래그해서 휠로 가져가 보세요!</span>
+              </div>
+              <div id="floating-keyword-field" class="floating-keyword-field"></div>
+              <div class="stage-status-bar">
+                <span>현재 선택 키워드: <strong id="active-keyword-label">전체 질문</strong></span>
+                <button type="button" id="clear-keyword-btn" class="mini-reset-btn" hidden>전체 보기</button>
+              </div>
+            </div>
+
+            <!-- 중앙: 잡아서 마우스 휠로 도르륵 올리는 질문 드럼 휠 -->
+            <div class="wheel-and-answer-grid">
+              <div class="faq-wheel-shell" id="faq-wheel-shell">
+                <div class="wheel-top-bar">
+                  <span class="wheel-instruction">🖱️ 휠을 굴리거나 드래그해서 도르륵 올린 뒤 <strong>가운데 질문</strong>을 클릭하세요</span>
+                  <span class="wheel-counter" id="wheel-counter">1 / 18</span>
+                </div>
+
+                <div class="wheel-viewport-wrap">
+                  <button type="button" id="wheel-up-btn" class="wheel-step-btn wheel-step-up" aria-label="이전 질문으로 돌리기">▲</button>
+
+                  <!-- 3D 드럼 휠 뷰포트 -->
+                  <div
+                    id="faq-wheel-viewport"
+                    class="faq-wheel-viewport"
+                    tabindex="0"
+                    role="listbox"
+                    aria-label="질문 회전 휠. 위아래 방향키 또는 마우스 휠·드래그로 질문을 가운데로 맞춘 뒤 클릭하거나 Enter를 누르세요."
+                  >
+                    <div class="wheel-center-lens" aria-hidden="true">
+                      <span class="lens-badge">중앙 선택 · 클릭해서 답변 보기</span>
+                    </div>
+                    <div id="faq-wheel-track" class="faq-wheel-track"></div>
+                  </div>
+
+                  <button type="button" id="wheel-down-btn" class="wheel-step-btn wheel-step-down" aria-label="다음 질문으로 돌리기">▼</button>
+                </div>
+              </div>
+
+              <!-- 오른쪽/하단: 중앙 질문 클릭 시 열리는 상세 답변 패널 -->
+              <aside id="faq-answer-panel" class="faq-answer-panel" aria-live="polite" aria-label="선택한 질문 답변">
+                <div id="faq-answer-placeholder" class="answer-placeholder">
+                  <div class="placeholder-icon" aria-hidden="true">👆</div>
+                  <h4>가운데 나타난 질문을 클릭해 보세요!</h4>
+                  <p>휠을 도르륵 올려 화면 맨 중앙 렌즈에 들어온 질문을 클릭하면 <strong>핵심 답변 · 판단 기준 · 구체적 사례 · 원문 출처</strong>가 열립니다.</p>
+                  <button type="button" id="open-center-faq-btn" class="btn-secondary-cta">
+                    <span>지금 중앙 질문 바로 열기</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div id="faq-answer-content" class="answer-content" hidden>
+                  <div class="answer-header">
+                    <div class="answer-badges">
+                      <span id="ans-cat-badge" class="cat-badge">과제</span>
+                      <span id="ans-tag-badge" class="common-badge">평가와 과제</span>
+                    </div>
+                    <div class="answer-tools">
+                      <button type="button" id="ans-tts-btn" class="mini-tts-btn" aria-label="질문과 답변 음성으로 듣기">🔊 듣기</button>
+                      <button type="button" id="ans-close-btn" class="mini-close-btn" aria-label="답변 패널 닫기">✕</button>
+                    </div>
+                  </div>
+
+                  <h4 id="ans-question" class="ans-question"></h4>
+
+                  <div class="ans-section ans-core">
+                    <span class="ans-label">핵심 답변</span>
+                    <p id="ans-core-text" class="ans-core-text"></p>
+                  </div>
+
+                  <div class="ans-section">
+                    <span class="ans-label">판단 기준</span>
+                    <p id="ans-criteria-text"></p>
+                  </div>
+
+                  <div class="ans-section">
+                    <span class="ans-label">구체적인 사례</span>
+                    <p id="ans-example-text"></p>
+                  </div>
+
+                  <div class="ans-footer">
+                    <div class="ans-source-row">
+                      <span id="ans-source-text" class="source-caption"></span>
+                      <button type="button" id="ans-pdf-btn" class="source-pill">
+                        <span id="ans-pdf-label">원문 p.64</span>
+                        <span class="btn-arrow" aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                    <p class="faq-disclaimer">
+                      ※ 본 문항은 서울특별시교육청 가이드라인(v1.0)을 기반으로 실제 학교·가정 상황을 가정해 구성한 응용 사례입니다.
+                    </p>
+                    <div class="ans-links-row">
+                      <button type="button" id="ans-goto-quiz-btn" class="btn-link-pill">
+                        <span>🎯 관련 미션 퀴즈 풀기</span><span class="btn-arrow" aria-hidden="true">→</span>
+                      </button>
+                      <button type="button" id="ans-goto-selfcheck-btn" class="btn-link-pill">
+                        <span>✅ 자기점검 돌아보기</span><span class="btn-arrow" aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- 전체 목록 보기 (아코디언 대체 뷰) -->
+          <div id="faq-accordion-list" class="faq-accordion-list" hidden></div>
+        </section>
+
+        <!-- MODULE C: 자기점검 (3단계 실천 체크리스트 + 실행 취소) -->
+        <section id="module-selfcheck" class="module-panel" aria-labelledby="selfcheck-heading" hidden>
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">실천하고 있나요? · 성찰하기</span>
+              <h3 id="selfcheck-heading" class="section-title">나의 실천 돌아보기</h3>
+              <p class="hint-text">지식 평가가 아니라 실제 행동과 습관을 돌아보는 시간입니다.</p>
+            </div>
+            <div class="selfcheck-progress-pill" aria-live="polite">
+              <strong id="sc-count-text">0 / 6</strong> 항목 응답
+            </div>
+          </div>
+
+          <div class="sc-progress-bar-wrap" aria-hidden="true">
+            <div id="sc-progress-fill" class="sc-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div id="selfcheck-list" class="selfcheck-list"></div>
+
+          <div class="selfcheck-summary-card" id="selfcheck-summary-card">
+            <div class="sc-summary-head">
+              <h4>5대 핵심 가치 실천 균형</h4>
+              <span class="source-caption" id="sc-source-text"></span>
+            </div>
+            <div id="sc-value-bars" class="sc-value-bars"></div>
+            <div id="sc-form-error" class="inline-error" role="alert" hidden></div>
+            <div class="sc-actions">
+              <button type="button" id="sc-save-btn" class="btn-primary-cta">
+                <span id="sc-save-label">나의 실천 기록 확인하기</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" id="sc-reset-btn" class="btn-secondary-outline">
+                <span>다시 점검하기</span>
+              </button>
+            </div>
+            <div id="sc-saved-banner" class="saved-banner" hidden>
+              <span class="check-circle" aria-hidden="true">✓</span>
+              <span id="sc-saved-msg">실천 점검이 이 기기에 안전하게 저장되었습니다!</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE D: 게임형 퀴즈 — AI 실천 미션 (5영역 × 3문항 = 15문항/역할) -->
+        <section id="module-quiz" class="module-panel" aria-labelledby="quiz-heading" hidden>
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">제대로 이해했나요? · 적용하기</span>
+              <h3 id="quiz-heading" class="section-title">AI 미션 챌린지</h3>
+              <p class="hint-text">다섯 가지 핵심 가치를 실제 상황 문제로 하나씩 해결해 보세요.</p>
+            </div>
+            <div class="quiz-mode-switch" role="group" aria-label="퀴즈 진행 모드 선택">
+              <button type="button" class="mode-pill is-active" data-quiz-mode="learn" aria-pressed="true">💡 학습 모드 (힌트·즉시 해설)</button>
+              <button type="button" class="mode-pill" data-quiz-mode="exam" aria-pressed="false">📝 평가 모드 (완료 후 결과)</button>
+            </div>
+          </div>
+
+          <!-- 5대 미션 카드 -->
+          <div id="mission-cards-grid" class="mission-cards-grid"></div>
+
+          <!-- 퀴즈 플레이 영역 -->
+          <div id="quiz-arena" class="quiz-arena" aria-live="polite">
+            <div id="quiz-arena-inner"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       보조 기능: 심화 탐색 · 자료실 · 원문 모달
+       ========================================================= -->
+  <div id="deep-search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deep-search-title" hidden>
+    <div class="modal-panel floating-panel">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">심화 탐색 · 자료실 · 원문</span>
+          <h2 id="deep-search-title" class="modal-title">더 깊이 알아보기</h2>
+        </div>
+        <button type="button" id="deep-search-close-btn" class="modal-close-btn" aria-label="심화 탐색 창 닫기">✕</button>
+      </div>
+
+      <div class="modal-search-bar">
+        <label for="deep-search-input" class="sr-only">원문 자료 및 용어 검색</label>
+        <input type="search" id="deep-search-input" placeholder="원문 목차, 용어(환각, 바이브 코딩, 고영향 AI), 도입 절차를 검색하세요" />
+        <button type="button" id="deep-search-clear-btn" class="text-clear-btn" hidden>초기화</button>
+      </div>
+
+      <div id="deep-filter-chips" class="tag-chips" role="group" aria-label="자료 분류 필터">
+        <button type="button" class="tag-chip is-active" data-res-filter="전체">전체</button>
+        <button type="button" class="tag-chip" data-res-filter="용어">용어</button>
+        <button type="button" class="tag-chip" data-res-filter="공통">공통</button>
+        <button type="button" class="tag-chip" data-res-filter="도입">도입</button>
+        <button type="button" class="tag-chip" data-res-filter="안전">안전</button>
+        <button type="button" class="tag-chip" data-res-filter="활용">활용</button>
+        <button type="button" class="tag-chip" data-res-filter="자료">자료</button>
+      </div>
+
+      <div class="deep-count-row">
+        <span id="deep-count-text">8개의 자료</span>
+        <a href="guide-main.pdf" target="_blank" rel="noopener noreferrer" class="pdf-direct-link">
+          <span>전체 PDF 원문 새 창으로 열기</span><span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div id="deep-results-list" class="deep-results-list"></div>
+
+      <div id="deep-empty-state" class="empty-state-box" hidden>
+        <p class="empty-title">검색 결과가 없습니다.</p>
+        <p class="empty-desc">다른 키워드로 찾거나 전체 원문 목차 8개 분류를 확인해 보세요.</p>
+        <button type="button" id="deep-reset-btn" class="btn-primary-cta">
+          <span>전체 자료 다시 보기</span><span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       원문 PDF 뷰어 모달 (쪽수 직접 연결)
+       ========================================================= -->
+  <div id="pdf-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title" hidden>
+    <div class="modal-panel modal-panel-pdf floating-panel">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">원문 출처 확인</span>
+          <h2 id="pdf-modal-title" class="modal-title">가이드라인 원문 보기</h2>
+        </div>
+        <div class="pdf-header-actions">
+          <a id="pdf-external-link" href="guide-main.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-outline">
+            <span>새 탭에서 열기</span><span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button type="button" id="pdf-close-btn" class="modal-close-btn" aria-label="PDF 원문 창 닫기">✕</button>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="pdf-iframe" title="서울특별시교육청 AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0 PDF 원문" src=""></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 실행 취소 토스트 (DESIGN.md 실행 취소) -->
+  <div id="undo-toast" class="undo-toast floating-panel" role="status" aria-live="polite" hidden>
+    <span id="undo-toast-msg">점검 내용을 초기화했습니다.</span>
+    <button type="button" id="undo-toast-btn" class="undo-btn">실행 취소</button>
+  </div>
+
+  <!-- 푸터: 원문 및 출처 보존 -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="dosun%20logo.webp" alt="도선고등학교 로고" width="32" height="32" />
+        <div>
+          <strong>도선고등학교 × 서울특별시교육청 AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0</strong>
+          <p>
+            원문 출처: 서울특별시교육청 창의미래교육과 (2026년 2월 발행) ·
+            <a href="guide-main.pdf" target="_blank" rel="noopener noreferrer">guide-main.pdf 원문 바로가기 ↗</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-note">
+        본 웹페이지는 실제 학생 개인정보를 수집·저장하지 않으며, 모든 FAQ 응용 사례는 교육청 가이드라인 원문을 기반으로 재구성되었습니다.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
